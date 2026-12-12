@@ -10,139 +10,132 @@
 body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
 header{background:#080808;padding:20px;text-align:center;border-bottom:2px solid #ff6a00}
 .logo{font-size:30px;font-weight:900;color:#ff6a00;letter-spacing:3px}
-header p{color:#aaa;margin:6px}
-nav{display:flex;justify-content:center;gap:20px;padding:15px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none}
+header p{color:#aaa}
+nav{text-align:center;padding:15px}
+nav a{color:white;text-decoration:none;margin:10px}
 .hero{text-align:center;padding:45px 15px;background:linear-gradient(120deg,#241207,#111)}
-.hero h1{font-size:34px;margin:0 0 10px}
+.hero h1{font-size:34px}
 .hero span{color:#ff6a00}
-.hero p{color:#bbb}
-button{background:#ff6a00;color:white;border:0;padding:12px 17px;border-radius:6px;font-weight:bold;cursor:pointer}
-button:hover{background:#e45d00}
+button{background:#ff6a00;color:white;border:0;padding:12px 15px;border-radius:6px;font-weight:bold;cursor:pointer}
 .section-title{text-align:center;margin:35px 0 20px}
 .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:15px;padding:15px;max-width:1000px;margin:auto}
 .product{background:#1d1d1d;border-radius:10px;overflow:hidden;padding-bottom:15px}
 .product img{width:100%;height:190px;object-fit:cover}
 .product h3{font-size:16px;margin:12px 10px 6px}
-.product p{margin:5px 10px;color:#ff6a00;font-weight:bold}
-.product button{margin:8px 10px}
+.product p{margin:8px 10px;color:#ff6a00;font-weight:bold}
+.product select{display:block;width:calc(100% - 20px);margin:10px;padding:10px;background:#292929;color:white;border:1px solid #555;border-radius:5px}
+.product button{margin:0 10px}
 .old{color:#888;text-decoration:line-through;margin-left:6px;font-size:12px}
-#cart{max-width:700px;margin:30px auto;padding:18px;background:#1b1b1b;border-radius:10px}
+#cart,#checkout{max-width:700px;margin:30px auto;padding:18px;background:#1b1b1b;border-radius:10px}
 .cart-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #444}
-.cart-item button{padding:7px 10px}
-.cart-item span{font-size:14px}
+.cart-item button{padding:7px 10px;margin:2px}
 .total{font-size:22px;text-align:right;color:#ff6a00;font-weight:bold;margin:20px 0}
-#checkout{max-width:700px;margin:25px auto;padding:20px;background:#1b1b1b;border-radius:10px}
 input,textarea{width:100%;padding:13px;margin:7px 0 15px;background:#292929;color:white;border:1px solid #555;border-radius:5px}
 label{color:#ddd}
 .hidden{display:none}
-#message{padding:15px;color:#ff9b50;line-height:1.5}
 footer{text-align:center;padding:25px;color:#888;border-top:1px solid #333;margin-top:40px}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="logo">HYPESTORE</div>
-  <p>Streetwear • Sneakers • Style</p>
+ <div class="logo">HYPESTORE</div>
+ <p>Streetwear • Sneakers • Style</p>
 </header>
-
 <nav>
-  <a href="#produse">Produse</a>
-  <a href="#cart">Coșul meu 🛒 (<span id="count">0</span>)</a>
+ <a href="#produse">Produse</a>
+ <a href="#cart">Coșul meu 🛒 (<span id="count">0</span>)</a>
 </nav>
-
 <section class="hero">
-  <h1>YOUR STYLE. <span>YOUR HYPE.</span></h1>
-  <p>Descoperă cele mai noi produse streetwear.</p>
-  <a href="#produse"><button>VEZI PRODUSELE</button></a>
+ <h1>YOUR STYLE. <span>YOUR HYPE.</span></h1>
+ <p>Descoperă colecția HYPESTORE.</p>
+ <a href="#produse"><button>VEZI PRODUSELE</button></a>
 </section>
-
 <h2 class="section-title" id="produse">PRODUSELE NOASTRE</h2>
 <div class="products" id="products"></div>
 
 <section id="cart">
-  <h2>🛒 Coșul tău</h2>
-  <div id="cart-items">Coșul este gol.</div>
-  <div class="total">Total: <span id="total">0</span> lei</div>
-  <button onclick="showCheckout()">FINALIZEAZĂ COMANDA</button>
+ <h2>🛒 Coșul tău</h2>
+ <div id="cart-items">Coșul este gol.</div>
+ <div class="total">Total: <span id="total">0</span> lei</div>
+ <button onclick="showCheckout()">FINALIZEAZĂ COMANDA</button>
 </section>
 
 <section id="checkout" class="hidden">
-  <h2>Finalizare comandă</h2>
-  <form id="order-form">
-    <label>Nume și prenume</label>
-    <input id="customer" required placeholder="Numele tău">
-
-    <label>Telefon</label>
-    <input id="phone" type="tel" required placeholder="07xxxxxxxx">
-
-    <label>Adresă de livrare</label>
-    <textarea id="address" required placeholder="Județ, oraș, stradă, număr"></textarea>
-
-    <label>Observații (opțional)</label>
-    <textarea id="notes" placeholder="Detalii suplimentare"></textarea>
-
-    <button type="submit">CONFIRMĂ</button>
-  </form>
-  <div id="message"></div>
+ <h2>Finalizare comandă</h2>
+ <form id="order-form">
+  <label>Nume și prenume</label>
+  <input id="customer" required placeholder="Numele tău">
+  <label>Telefon</label>
+  <input id="phone" type="tel" required placeholder="07xxxxxxxx">
+  <label>Adresă de livrare</label>
+  <textarea id="address" required placeholder="Oraș, stradă, număr"></textarea>
+  <button type="submit">CONFIRMĂ</button>
+ </form>
+ <div id="message"></div>
 </section>
-
-<footer>
-  © 2026 HYPESTORE. Toate drepturile rezervate.
-</footer>
+<footer>© 2026 HYPESTORE</footer>
 
 <script>
-const products = [
- {id:1,name:"Tricou Streetwear",price:89,old:129,img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"},
- {id:2,name:"Sneakers Urban",price:249,old:329,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"},
- {id:3,name:"Hanorac Oversized",price:159,old:199,img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600"},
- {id:4,name:"Sneakers Classic",price:219,old:279,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"}
+const products=[
+ {id:1,name:"Tricou Streetwear",price:89,old:129,type:"clothes",img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"},
+ {id:2,name:"Sneakers Urban",price:249,old:329,type:"shoes",img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"},
+ {id:3,name:"Hanorac Oversized",price:159,old:199,type:"clothes",img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600"},
+ {id:4,name:"Sneakers Classic",price:219,old:279,type:"shoes",img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"}
 ];
 
-let cart = [];
+const clothingSizes=["XS","S","M","L","XL","XXL"];
+const shoeSizes=["36","37","38","39","40","41","42","43","44","45"];
+let cart=[];
 
 function displayProducts(){
- document.getElementById("products").innerHTML=products.map(p=>`
-  <div class="product">
-   <img src="${p.img}" alt="${p.name}">
-   <h3>${p.name}</h3>
-   <p>${p.price} lei <span class="old">${p.old} lei</span></p>
-   <button onclick="addToCart(${p.id})">ADAUGĂ ÎN COȘ</button>
-  </div>
- `).join("");
+ document.getElementById("products").innerHTML=products.map(p=>{
+  const sizes=p.type==="shoes"?shoeSizes:clothingSizes;
+  return `
+   <div class="product">
+    <img src="${p.img}" alt="${p.name}">
+    <h3>${p.name}</h3>
+    <p>${p.price} lei <span class="old">${p.old} lei</span></p>
+    <select id="size-${p.id}">
+     <option value="">Alege mărimea</option>
+     ${sizes.map(s=>`<option value="${s}">${s}</option>`).join("")}
+    </select>
+    <button onclick="addToCart(${p.id})">ADAUGĂ ÎN COȘ</button>
+   </div>`;
+ }).join("");
 }
 
 function addToCart(id){
- let item=cart.find(x=>x.id===id);
- if(item){item.qty++}
- else{cart.push({...products.find(x=>x.id===id),qty:1})}
+ const size=document.getElementById("size-"+id).value;
+ if(!size){alert("Te rugăm să alegi o mărime!");return;}
+ let item=cart.find(x=>x.id===id&&x.size===size);
+ if(item){item.qty++;}
+ else{cart.push({...products.find(x=>x.id===id),size,qty:1});}
  updateCart();
+ alert("Produs adăugat în coș!");
 }
 
-function changeQty(id,change){
- let item=cart.find(x=>x.id===id);
+function changeQty(id,size,change){
+ let item=cart.find(x=>x.id===id&&x.size===size);
  if(!item)return;
  item.qty+=change;
- if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
+ if(item.qty<=0)cart=cart.filter(x=>!(x.id===id&&x.size===size));
  updateCart();
 }
 
 function updateCart(){
  let total=0,count=0;
  const area=document.getElementById("cart-items");
- if(cart.length===0){
-  area.innerHTML="Coșul este gol.";
- }else{
+ if(cart.length===0){area.innerHTML="Coșul este gol.";}
+ else{
   area.innerHTML=cart.map(item=>{
    total+=item.price*item.qty;
    count+=item.qty;
    return `<div class="cart-item">
-    <span>${item.name}<br>${item.price} lei × ${item.qty}</span>
+    <span>${item.name}<br>Mărime: ${item.size}<br>${item.price} lei × ${item.qty}</span>
     <span>
-     <button onclick="changeQty(${item.id},-1)">−</button>
-     <button onclick="changeQty(${item.id},1)">+</button>
-     <button onclick="changeQty(${item.id},-${item.qty})">🗑️</button>
+     <button onclick="changeQty(${item.id},'${item.size}',-1)">−</button>
+     <button onclick="changeQty(${item.id},'${item.size}',1)">+</button>
+     <button onclick="changeQty(${item.id},'${item.size}',-${item.qty})">🗑️</button>
     </span>
    </div>`;
   }).join("");
@@ -152,24 +145,20 @@ function updateCart(){
 }
 
 function showCheckout(){
- if(cart.length===0){
-  alert("Adaugă mai întâi un produs în coș!");
-  return;
- }
+ if(cart.length===0){alert("Adaugă mai întâi un produs!");return;}
  document.getElementById("checkout").classList.remove("hidden");
  document.getElementById("checkout").scrollIntoView({behavior:"smooth"});
 }
 
 document.getElementById("order-form").addEventListener("submit",function(e){
  e.preventDefault();
- if(cart.length===0)return;
  document.getElementById("message").textContent=
-  "Formular completat! Aceasta este doar o confirmare demonstrativă. Comanda nu a fost transmisă magazinului. Pentru primirea comenzilor trebuie conectat un serviciu de procesare.";
+ "Formular completat! Aceasta este doar o confirmare demonstrativă. Comanda nu a fost transmisă magazinului.";
 });
-
 displayProducts();
 updateCart();
 </script>
 </body>
 </html>
+
 
